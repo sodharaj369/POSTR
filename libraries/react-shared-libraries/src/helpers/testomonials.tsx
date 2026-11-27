@@ -1,117 +1,100 @@
 export const testimonials1 = [
   {
     picture: '/auth/avatars/vincent.jpg',
-    name: 'Vincent L.',
-    description: 'Marketing Coordinator',
+    name: 'Aarav M.',
+    description: 'Brand Growth Lead',
     content: (
       <>
-        The UI is friendly and the AI content assistant is surprisingly
-        effective for professional tones. I especially like how it adjusts to
-        different industries.
+        Having all our Blazesndo brand calendars in POSTR keeps every launch
+        aligned. Switching between workspaces takes seconds and eliminates
+        accidental cross-brand posts.
       </>
     ),
   },
   {
     picture: '/auth/avatars/dilini.jpeg',
-    name: 'Dilini R.',
-    description: 'AI & Tech Consultant',
+    name: 'Neha K.',
+    description: 'Social Media Strategist',
     content: (
       <>
-        I just found out about Postiz, a tool for scheduling social media.{' '}
-        {'\n'}
-        Exactly what I wish there was a few years back, I even thought of
-        building one myself at one point, but didn't have the time to. {'\n'}
-        What I like about it so far: {'\n\n'}
-        It connects to LinkedIn, X, Instagram, Facebook (and others) from one
-        dashboard. {'\n'}
-        {'\n'}
-        Because it's open-source, you can see how it works and even tweak it if
-        you need to. {'\n'}
-        {'\n'}
-        I've used a few scheduling tools before and most of them are either
-        expensive or try to be "all-in-one marketing platforms." {'\n'}
-        {'\n'}
-        Postiz seems to focus on just doing one thing well. {'\n'}
-        {'\n'}
+        Moving our publishing workflow onto POSTR simplified how our team works
+        every day.{'\n\n'}
+        What stands out most:{'\n'}
+        - Instagram, Facebook Pages, LinkedIn, X, YouTube, and Threads all live
+        in one clean calendar.{'\n'}
+        - Each brand keeps its own channels, media library, and tags completely
+        separate.{'\n'}
+        - Team permissions let editors draft content while brand leads approve
+        before anything goes live.
       </>
     ),
   },
   {
     picture: '/auth/avatars/johna.jpg',
-    name: 'Johannes D.',
-    description: 'CEO',
+    name: 'Rohan S.',
+    description: 'Head of Digital Operations',
     content: (
       <>
-        As a privacy-first company we appreciate being able to self-host Postiz!
-        It brings all the core functionality of a social media scheduler plus a
-        lot of AI to make things faster. It's also very easy to deploy and use,
-        great work!
+        Self-hosting POSTR gives Blazesndo full ownership over brand assets,
+        publishing schedules, and internal access control without per-seat SaaS
+        overhead.
       </>
     ),
   },
   {
     picture: '/auth/avatars/george.jpg',
-    name: 'George B.',
-    description: 'Marketing Assistant',
+    name: 'Liam T.',
+    description: 'Campaign Coordinator',
     content: (
       <>
-        It's so easy to jump in and start scheduling. I like that I can see all
-        planned posts at a glance and edit them quickly if needed.
+        The weekly and monthly calendar views make spotting content gaps across
+        our product lines effortless. Rescheduling takes a single drag.
       </>
     ),
   },
   {
     picture: '/auth/avatars/maria.jpg',
-    name: 'Maria Camila A.',
-    description: 'Data Analyst',
+    name: 'Priya N.',
+    description: 'Performance & Insights Analyst',
     content: (
       <>
-        Postiz changed how we manage our social media presence by aggregating
-        our platforms into one effective tool. Post scheduling, and AI post
-        ideation are two of the many features that come with Postiz, and have
-        made our management of social media simple and effective! Highly
-        recommend
+        POSTR brings our publishing history and channel analytics together so
+        we can compare engagement across campaigns without exporting five
+        different spreadsheets.
       </>
     ),
   },
   {
     picture: '/auth/avatars/bart.jpg',
-    name: 'Bartolomeo H.',
-    description: 'CEO',
+    name: 'Daniel V.',
+    description: 'Creative Director',
     content: (
       <>
-        It only takes 10 minutes to set up your X scheduling automation. {'\n'}
-        n8n + Postiz =🔥Never miss a day of posting again: {'\n\n'}→ Easy to get
-        started {'\n'}→ Tutorial video included {'\n'}→ Automated content
-        creation {'\n'}→ Multi-platform publishing {'\n'}→ Self-hosted (no
-        monthly fees) {'\n'}→ Open-source (customize everything) {'\n'}
+        Our design and copy teams love POSTR:{'\n\n'}→ Dedicated media library
+        per brand{'\n'}→ Cross-platform post previews{'\n'}→ Timezone-accurate
+        scheduling{'\n'}→ Clean role-based collaboration
       </>
     ),
   },
   {
     picture: '/auth/avatars/henry.jpg',
-    name: 'Henry H.',
-    description: 'Social Media Coordinator',
+    name: 'Kabir P.',
+    description: 'Content Producer',
     content: (
       <>
-        The interface is clean and simple. I love how the AI assistant helps
-        speed up caption writing without sounding generic. It's really helpful
-        when I'm on a tight schedule.
+        Drafting once in POSTR and tailoring captions for LinkedIn, X, and
+        Threads saves our content desk hours every week.
       </>
     ),
   },
   {
     picture: '/auth/avatars/andy.jpeg',
-    name: 'Andy C.',
-    description: 'AI Specialist',
+    name: 'Vikram J.',
+    description: 'Marketing Automation Lead',
     content: (
       <>
-        Manage all your social media accounts from a single place: Postiz, a
-        really cool tool I recently discovered :D! {'\n'}
-        It comes with a bunch of cool tools for posting at specific times,
-        posting across multiple platforms simultaneously, etc. And all of this
-        can potentially be self-hosted for free; you just need a small server to
-        configure everything ;D! It works really well :D!
+        With POSTR webhooks and API support, new blog releases and product
+        announcements flow straight into our scheduled queue ready for review.
       </>
     ),
   },
@@ -120,107 +103,97 @@ export const testimonials1 = [
 export const testimonials2 = [
   {
     picture: '/auth/avatars/michael.jpeg',
-    name: 'Michael H.',
-    description: 'Senior frontend developer',
+    name: 'Arjun D.',
+    description: 'Senior Platform Engineer',
     content: (
       <>
-        🌟 Exciting news! 🚀 I've just started using Postiz, a fantastic new
-        tool for scheduling my social media content! {'\n\n'}
-        Why did I choose Postiz? The ability to self-host it means significant
-        savings for me! 💰 {'\n\n'}
-        Postiz is an open-source scheduling tool that allows you to plan and
-        automate posts across 19+ platforms, including X, LinkedIn, BlueSky, and
-        Mastodon. {'\n\n'}
-        With its powerful editor, you can easily connect your accounts, create
-        rich scheduled posts, and manage multiple channels all in one place.
-        Plus, it supports image uploads, recurring posts, and timezone-aware
-        scheduling! 📅✨ {'\n\n'}
-        Built with privacy and flexibility in mind, Postiz can run on your own
-        infrastructure or be used as a hosted service. It's perfect for
-        individuals, teams, and communities looking for control and automation
-        without the unnecessary bloat. {'\n\n'}
+        Deploying POSTR internally on our own Docker stack means fast media
+        uploads, reliable Temporal job scheduling, and zero vendor lock-in.
+        {'\n\n'}
+        Everything runs inside our controlled environment with PostgreSQL and
+        Redis backing every scheduled post, so campaigns execute right on time
+        across timezones.{'\n\n'}
+        Built for multi-brand speed: clear workspaces, crisp previews, and
+        predictable automation for every team at Blazesndo.
       </>
     ),
   },
   {
     picture: '/auth/avatars/kiley.jpeg',
-    name: 'Kiley H.',
-    description: 'Content Creator',
+    name: 'Meera R.',
+    description: 'Brand Communications Manager',
     content: (
       <>
-        The unified dashboard helps me manage Instagram, Facebook, and LinkedIn
-        from one place. I love that it saves time and keeps our campaigns
-        aligned across all platforms.
+        Managing multiple brand pages used to mean juggling browser tabs and
+        logins. POSTR keeps every client and internal brand neatly separated in
+        one workspace.
       </>
     ),
   },
   {
     picture: '/auth/avatars/iorn.jpg',
-    name: 'Iornienge S.',
-    description: 'Social Media Manager',
+    name: 'Siddharth B.',
+    description: 'Social Media Lead',
     content: (
       <>
-        There are several things I love about this suite. Some of these things
-        include {'\n'}- Ease of use {'\n'}- Helps me organize my social media
-        accounts {'\n'}- I get work done faster {'\n'}- It does not consume my
-        time {'\n'}- it has a professional interface {'\n'}
+        Why our team relies on POSTR:{'\n'}- Fast, clutter-free composer{'\n'}-
+        Separate workspaces per brand{'\n'}- Clear publishing history{'\n'}-
+        Built-in approval & team invites{'\n'}- Reliable scheduled delivery
       </>
     ),
   },
   {
     picture: '/auth/avatars/david.jpg',
-    name: 'David C.',
-    description: 'Digital Marketing Manager',
+    name: 'Ethan W.',
+    description: 'Paid & Organic Growth Manager',
     content: (
       <>
-        Postiz makes it so easy to plan ahead. The AI suggestions are relevant,
-        and the platform feels lightweight but powerful
+        Planning a full month of cross-platform launches in POSTR takes a
+        fraction of the clicks we used to spend in legacy tools.
       </>
     ),
   },
   {
     picture: '/auth/avatars/serge.jpeg',
-    name: 'Serge A.',
-    description: 'CEO',
+    name: 'Nikhil G.',
+    description: 'VP of Marketing',
     content: (
       <>
-        Good tool for social media campaigns. The great thing is that the
-        platform constantly evolves - new features appear all the time, so I can
-        follow the latest trends (latest AI developments) without leaving
-        Postiz.
+        Having an internal social hub built for 5–10 brands lets every team
+        move faster while keeping brand voice and scheduling standards intact.
       </>
     ),
   },
   {
     picture: '/auth/avatars/anica.jpg',
-    name: 'Anica R.',
-    description: 'University Applications Specialist',
+    name: 'Ananya C.',
+    description: 'Community Manager',
     content: (
       <>
-        It is easy to use, manages your posts simple.It is a helpful tool that
-        let you organize your content.
+        Simple to onboard new coordinators—one invite link and they can start
+        organizing posts and media for their assigned brand right away.
       </>
     ),
   },
   {
     picture: '/auth/avatars/josh.jpg',
-    name: 'Josh W.',
-    description: 'Content Manager',
+    name: 'Rishabh K.',
+    description: 'Content Operations Specialist',
     content: (
       <>
-        It's super easy to use even if you're not very techy. The AI writing
-        tool gives good drafts so I don't have to start from scratch every time
+        Reusable sets and signatures in POSTR eliminate repetitive formatting
+        when publishing recurring series across LinkedIn and YouTube.
       </>
     ),
   },
   {
     picture: '/auth/avatars/vince.jpeg',
-    name: 'Vince C.',
-    description: 'Developer Relations Engineer',
+    name: 'Tara L.',
+    description: 'Editorial Lead',
     content: (
       <>
-        I work in Developer Relations, so having a tool that helps me manage and
-        crosspost to different platforms saves me so, so, so much time!
+        Cross-posting announcements across our company pages and creator
+        channels from one screen saves our editorial team hours every week.
       </>
     ),
   },
