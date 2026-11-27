@@ -25,6 +25,16 @@ COPY apps/frontend/src/app/(app)/auth/login/page.tsx /app/apps/frontend/src/app/
 COPY apps/frontend/src/app/(app)/auth/forgot /app/apps/frontend/src/app/(app)/auth/forgot
 COPY apps/frontend/src/app/(app)/auth/activate /app/apps/frontend/src/app/(app)/auth/activate
 
+COPY libraries/nestjs-libraries/src/services/platform.credentials.service.ts /app/libraries/nestjs-libraries/src/services/platform.credentials.service.ts
+COPY libraries/nestjs-libraries/src/integrations/integration.manager.ts /app/libraries/nestjs-libraries/src/integrations/integration.manager.ts
+COPY apps/backend/src/api/api.module.ts /app/apps/backend/src/api/api.module.ts
+COPY apps/backend/src/api/routes/settings.controller.ts /app/apps/backend/src/api/routes/settings.controller.ts
+COPY apps/orchestrator/src/app.module.ts /app/apps/orchestrator/src/app.module.ts
+
+COPY apps/frontend/src/components/settings/platform.credentials.component.tsx /app/apps/frontend/src/components/settings/platform.credentials.component.tsx
+COPY apps/frontend/src/components/layout/settings.component.tsx /app/apps/frontend/src/components/layout/settings.component.tsx
+COPY apps/frontend/src/components/launches/add.provider.component.tsx /app/apps/frontend/src/components/launches/add.provider.component.tsx
+
 COPY apps/frontend/src/app/(app)/(site)/launches/page.tsx /app/apps/frontend/src/app/(app)/(site)/launches/page.tsx
 COPY apps/frontend/src/app/(app)/(site)/analytics/page.tsx /app/apps/frontend/src/app/(app)/(site)/analytics/page.tsx
 COPY apps/frontend/src/app/(app)/(site)/media/page.tsx /app/apps/frontend/src/app/(app)/(site)/media/page.tsx
@@ -34,4 +44,7 @@ COPY apps/frontend/src/app/(app)/(preview)/p /app/apps/frontend/src/app/(app)/(p
 
 ENV IS_GENERAL=true
 ENV NEXT_PUBLIC_VERSION=v2.26.0
-RUN NODE_OPTIONS="--max-old-space-size=4096" pnpm --filter ./apps/frontend run build
+ENV NODE_OPTIONS="--max-old-space-size=4096"
+RUN rm -rf apps/backend/dist && pnpm --filter ./apps/backend run build
+RUN rm -rf apps/orchestrator/dist && pnpm --filter ./apps/orchestrator run build
+RUN pnpm --filter ./apps/frontend run build
