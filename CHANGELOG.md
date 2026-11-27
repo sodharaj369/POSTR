@@ -4,6 +4,23 @@ All notable POSTR customisations, fixes, and upstream Postiz integrations for Bl
 
 ---
 
+## [POSTR-004] - 2026-11-27
+- **Description:** Add Admin-only **Platform API Keys** settings UI (`Settings -> Platform API Keys`), AES-256-GCM encrypted credential storage in `/config/platform-credentials.enc.json` with Redis pub/sub sync to `backend` and `orchestrator`, backend OAuth route guard middleware, and **Add Channel** `Setup Needed` indicator/guard.
+- **Category:** POSTR feature
+- **Files modified:**
+  - `libraries/nestjs-libraries/src/services/platform.credentials.service.ts`
+  - `libraries/nestjs-libraries/src/integrations/integration.manager.ts`
+  - `apps/backend/src/api/api.module.ts`
+  - `apps/backend/src/api/routes/settings.controller.ts`
+  - `apps/orchestrator/src/app.module.ts`
+  - `apps/frontend/src/components/settings/platform.credentials.component.tsx`
+  - `apps/frontend/src/components/layout/settings.component.tsx`
+  - `apps/frontend/src/components/launches/add.provider.component.tsx`
+  - `Dockerfile.postr`
+- **Reason for change:** Allow `SUPERADMIN` and `ADMIN` accounts to manage social OAuth credentials (LinkedIn, Facebook/Instagram, Instagram Standalone, Threads, X, YouTube) from the UI without editing `.env` or source code, block regular `USER` access, and prevent broken OAuth redirects (such as empty LinkedIn `client_id=`) when credentials are not configured.
+- **Testing performed:** Rebuilt `postr-app:local` via `docker compose up -d --build postiz`; verified `403` for `USER` (`editor@blazesndo.local`), `200` for `SUPERADMIN` (`admin@blazesndo.local`), encrypted `iv`/`tag`/`data` storage in `/config/platform-credentials.enc.json`, `Setup Needed` badges (8 unconfigured channels) and redirect guard in `/launches`, live LinkedIn OAuth URL generation (`client_id=test_li_client_id`) after `PUT /settings/platform-credentials`, and clean `DELETE` reset back to `configured: false`.
+- **Commit hash:** `b91a01f0` (`b91a01f0c49b5e60aeba697ee10b27cf0a612718`)
+
 ## [POSTR-003] - 2026-11-27
 - **Description:** Add POSTR Docker branding overlay (`Dockerfile.postr`) pinned to `ghcr.io/gitroomhq/postiz-app:v2.26.0` and shared Compose override (`docker-compose.override.yaml`).
 - **Category:** POSTR feature
