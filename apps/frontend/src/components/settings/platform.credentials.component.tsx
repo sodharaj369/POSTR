@@ -34,6 +34,10 @@ export const PlatformCredentialsComponent = () => {
     {}
   );
   const [savingId, setSavingId] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState<
+    'all' | 'configured' | 'missing'
+  >('all');
 
   const loadPlatforms = useCallback(async () => {
     const res = await fetch('/settings/platform-credentials');
@@ -124,6 +128,26 @@ export const PlatformCredentialsComponent = () => {
     );
   }
 
+  const allPlatforms = data?.platforms || [];
+  const filteredPlatforms = allPlatforms.filter((platform) => {
+    const matchesStatus =
+      statusFilter === 'all' ||
+      (statusFilter === 'configured' && platform.configured) ||
+      (statusFilter === 'missing' && !platform.configured);
+    if (!matchesStatus) {
+      return false;
+    }
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) {
+      return true;
+    }
+    return (
+      platform.name.toLowerCase().includes(q) ||
+      platform.providers.some((p) => p.toLowerCase().includes(q)) ||
+      platform.fields.some((f) => f.key.toLowerCase().includes(q))
+    );
+  });
+
   return (
     <div className="flex flex-col gap-[20px]">
       <div className="flex flex-col gap-[6px]">
@@ -136,8 +160,38 @@ export const PlatformCredentialsComponent = () => {
         </p>
       </div>
 
+      <div className="flex flex-wrap items-center gap-[10px]">
+        <input
+          type="text"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder="Search platform (e.g. Reddit, LinkedIn, TikTok)..."
+          className="flex-1 min-w-[220px] h-[40px] px-[12px] rounded-[8px] border border-newTableBorder bg-newBgColorInner text-[13px] text-textColor outline-none focus:border-btnPrimary"
+        />
+        <div className="flex items-center gap-[6px]">
+          {(['all', 'configured', 'missing'] as const).map((filterKey) => (
+            <button
+              key={filterKey}
+              type="button"
+              onClick={() => setStatusFilter(filterKey)}
+              className={
+                statusFilter === filterKey
+                  ? 'px-[12px] h-[40px] rounded-[8px] bg-btnPrimary text-white text-[12px] font-[600]'
+                  : 'px-[12px] h-[40px] rounded-[8px] border border-newTableBorder bg-newBgColor text-textItemBlur text-[12px] hover:text-textColor'
+              }
+            >
+              {filterKey === 'all'
+                ? `All (${allPlatforms.length})`
+                : filterKey === 'configured'
+                ? `Configured (${allPlatforms.filter((p) => p.configured).length})`
+                : `Not Configured (${allPlatforms.filter((p) => !p.configured).length})`}
+            </button>
+          ))}
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 gap-[16px]">
-        {(data?.platforms || []).map((platform) => {
+        {filteredPlatforms.map((platform) => {
           const platformDraft = drafts[platform.id] || {};
           const isBusy = savingId === platform.id;
           return (
@@ -167,31 +221,33 @@ export const PlatformCredentialsComponent = () => {
                 </span>
               </div>
 
-              <div className="flex flex-col gap-[6px]">
-                <div className="text-[12px] font-[500] text-textItemBlur">
-                  Authorized OAuth Redirect URI(s) to add in developer portal:
-                </div>
+              {platform.redirectUris.length > 0 && (
                 <div className="flex flex-col gap-[6px]">
-                  {platform.redirectUris.map((uri) => (
-                    <div
-                      key={uri}
-                      className="flex items-center justify-between gap-[8px] rounded-[8px] border border-newTableBorder bg-newBgColorInner px-[12px] py-[8px] text-[12px]"
-                    >
-                      <code className="truncate select-all">{uri}</code>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          copy(uri);
-                          toaster.show('Redirect URI copied', 'success');
-                        }}
-                        className="shrink-0 px-[10px] py-[4px] rounded-[6px] bg-btnSimple text-btnText hover:opacity-90 text-[12px]"
+                  <div className="text-[12px] font-[500] text-textItemBlur">
+                    Authorized OAuth Redirect URI(s) to add in developer portal:
+                  </div>
+                  <div className="flex flex-col gap-[6px]">
+                    {platform.redirectUris.map((uri) => (
+                      <div
+                        key={uri}
+                        className="flex items-center justify-between gap-[8px] rounded-[8px] border border-newTableBorder bg-newBgColorInner px-[12px] py-[8px] text-[12px]"
                       >
-                        Copy
-                      </button>
-                    </div>
-                  ))}
+                        <code className="truncate select-all">{uri}</code>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            copy(uri);
+                            toaster.show('Redirect URI copied', 'success');
+                          }}
+                          className="shrink-0 px-[10px] py-[4px] rounded-[6px] bg-btnSimple text-btnText hover:opacity-90 text-[12px]"
+                        >
+                          Copy
+                        </button>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-[12px]">
                 {platform.fields.map((field) => (

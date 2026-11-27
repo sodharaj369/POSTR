@@ -14,15 +14,22 @@ export interface PlatformFieldDefinition {
   key: string;
   label: string;
   secret: boolean;
+  optional?: boolean;
+}
+
+export interface PlatformRedirectPath {
+  path: string;
+  redirectMeTo?: boolean;
 }
 
 export interface PlatformCredentialDefinition {
   id: string;
   name: string;
   providers: string[];
-  redirectPaths: string[];
+  redirectPaths: Array<string | PlatformRedirectPath>;
   notes: string;
   fields: PlatformFieldDefinition[];
+  fallbackEnvSets?: string[][];
 }
 
 export interface PlatformCredentialStatus {
@@ -37,6 +44,7 @@ export interface PlatformCredentialStatus {
     key: string;
     label: string;
     secret: boolean;
+    optional?: boolean;
     hasValue: boolean;
     maskedPreview: string;
     source: 'ui' | 'env' | 'none';
@@ -80,7 +88,9 @@ export const PLATFORM_CREDENTIAL_DEFINITIONS: PlatformCredentialDefinition[] = [
     id: 'instagram_standalone',
     name: 'Instagram (Standalone)',
     providers: ['instagram-standalone'],
-    redirectPaths: ['/integrations/social/instagram-standalone'],
+    redirectPaths: [
+      { path: '/integrations/social/instagram-standalone', redirectMeTo: true },
+    ],
     notes: 'Meta Instagram API with Instagram Login app credentials.',
     fields: [
       { key: 'INSTAGRAM_APP_ID', label: 'Instagram App ID', secret: false },
@@ -95,7 +105,9 @@ export const PLATFORM_CREDENTIAL_DEFINITIONS: PlatformCredentialDefinition[] = [
     id: 'threads',
     name: 'Threads',
     providers: ['threads'],
-    redirectPaths: ['/integrations/social/threads'],
+    redirectPaths: [
+      { path: '/integrations/social/threads', redirectMeTo: true },
+    ],
     notes: 'Meta Developer App credentials with Threads API enabled.',
     fields: [
       { key: 'THREADS_APP_ID', label: 'Threads App ID', secret: false },
@@ -126,6 +138,220 @@ export const PLATFORM_CREDENTIAL_DEFINITIONS: PlatformCredentialDefinition[] = [
         key: 'YOUTUBE_CLIENT_SECRET',
         label: 'Google Client Secret',
         secret: true,
+      },
+    ],
+  },
+  {
+    id: 'gmb',
+    name: 'Google Business Profile (GMB)',
+    providers: ['gmb'],
+    redirectPaths: ['/integrations/social/gmb'],
+    notes:
+      'Optional if your YouTube Google OAuth app already includes Google Business Profile scopes; otherwise enter dedicated GMB OAuth keys.',
+    fallbackEnvSets: [['YOUTUBE_CLIENT_ID', 'YOUTUBE_CLIENT_SECRET']],
+    fields: [
+      {
+        key: 'GOOGLE_GMB_CLIENT_ID',
+        label: 'Google GMB Client ID',
+        secret: false,
+      },
+      {
+        key: 'GOOGLE_GMB_CLIENT_SECRET',
+        label: 'Google GMB Client Secret',
+        secret: true,
+      },
+    ],
+  },
+  {
+    id: 'reddit',
+    name: 'Reddit',
+    providers: ['reddit'],
+    redirectPaths: ['/integrations/social/reddit'],
+    notes: 'Reddit App Preferences (web app) Client ID & Secret.',
+    fields: [
+      { key: 'REDDIT_CLIENT_ID', label: 'Client ID', secret: false },
+      { key: 'REDDIT_CLIENT_SECRET', label: 'Client Secret', secret: true },
+    ],
+  },
+  {
+    id: 'tiktok',
+    name: 'TikTok',
+    providers: ['tiktok'],
+    redirectPaths: [
+      { path: '/integrations/social/tiktok', redirectMeTo: true },
+    ],
+    notes: 'TikTok for Developers Login Kit Client Key & Client Secret.',
+    fields: [
+      { key: 'TIKTOK_CLIENT_ID', label: 'Client Key', secret: false },
+      { key: 'TIKTOK_CLIENT_SECRET', label: 'Client Secret', secret: true },
+    ],
+  },
+  {
+    id: 'tiktok_business',
+    name: 'TikTok Business',
+    providers: ['tiktok-business'],
+    redirectPaths: [
+      { path: '/integrations/social/tiktok-business/', redirectMeTo: true },
+    ],
+    notes: 'TikTok Business API app Client ID & Secret.',
+    fields: [
+      { key: 'TIKTOK_BUSINESS_CLIENT_ID', label: 'Client ID', secret: false },
+      {
+        key: 'TIKTOK_BUSINESS_CLIENT_SECRET',
+        label: 'Client Secret',
+        secret: true,
+      },
+    ],
+  },
+  {
+    id: 'pinterest',
+    name: 'Pinterest',
+    providers: ['pinterest'],
+    redirectPaths: ['/integrations/social/pinterest'],
+    notes: 'Pinterest Developers App ID & App Secret.',
+    fields: [
+      { key: 'PINTEREST_CLIENT_ID', label: 'App ID', secret: false },
+      { key: 'PINTEREST_CLIENT_SECRET', label: 'App Secret', secret: true },
+    ],
+  },
+  {
+    id: 'discord',
+    name: 'Discord',
+    providers: ['discord'],
+    redirectPaths: ['/integrations/social/discord'],
+    notes: 'Discord Developer Portal OAuth2 Client ID, Secret, and Bot Token.',
+    fields: [
+      { key: 'DISCORD_CLIENT_ID', label: 'Client ID', secret: false },
+      { key: 'DISCORD_CLIENT_SECRET', label: 'Client Secret', secret: true },
+      { key: 'DISCORD_BOT_TOKEN_ID', label: 'Bot Token', secret: true },
+    ],
+  },
+  {
+    id: 'slack',
+    name: 'Slack',
+    providers: ['slack'],
+    redirectPaths: [{ path: '/integrations/social/slack', redirectMeTo: true }],
+    notes: 'Slack App OAuth2 Client ID & Client Secret.',
+    fields: [
+      { key: 'SLACK_ID', label: 'Client ID', secret: false },
+      { key: 'SLACK_SECRET', label: 'Client Secret', secret: true },
+    ],
+  },
+  {
+    id: 'mastodon',
+    name: 'Mastodon',
+    providers: ['mastodon'],
+    redirectPaths: ['/integrations/social/mastodon'],
+    notes:
+      'Mastodon OAuth application Client Key & Secret (defaults to https://mastodon.social if instance URL is omitted).',
+    fields: [
+      { key: 'MASTODON_CLIENT_ID', label: 'Client Key / ID', secret: false },
+      { key: 'MASTODON_CLIENT_SECRET', label: 'Client Secret', secret: true },
+      {
+        key: 'MASTODON_URL',
+        label: 'Instance URL (Optional)',
+        secret: false,
+        optional: true,
+      },
+    ],
+  },
+  {
+    id: 'dribbble',
+    name: 'Dribbble',
+    providers: ['dribbble'],
+    redirectPaths: ['/integrations/social/dribbble'],
+    notes: 'Dribbble Registered Application Client ID & Client Secret.',
+    fields: [
+      { key: 'DRIBBBLE_CLIENT_ID', label: 'Client ID', secret: false },
+      { key: 'DRIBBBLE_CLIENT_SECRET', label: 'Client Secret', secret: true },
+    ],
+  },
+  {
+    id: 'twitch',
+    name: 'Twitch',
+    providers: ['twitch'],
+    redirectPaths: ['/integrations/social/twitch'],
+    notes: 'Twitch Developer Console Client ID & Client Secret.',
+    fields: [
+      { key: 'TWITCH_CLIENT_ID', label: 'Client ID', secret: false },
+      { key: 'TWITCH_CLIENT_SECRET', label: 'Client Secret', secret: true },
+    ],
+  },
+  {
+    id: 'kick',
+    name: 'Kick',
+    providers: ['kick'],
+    redirectPaths: ['/integrations/social/kick'],
+    notes: 'Kick Developer App Client ID & Secret.',
+    fields: [
+      { key: 'KICK_CLIENT_ID', label: 'Client ID', secret: false },
+      { key: 'KICK_SECRET', label: 'Client Secret', secret: true },
+    ],
+  },
+  {
+    id: 'tumblr',
+    name: 'Tumblr',
+    providers: ['tumblr'],
+    redirectPaths: ['/integrations/social/tumblr'],
+    notes: 'Tumblr OAuth2 Consumer Key & Consumer Secret.',
+    fields: [
+      { key: 'TUMBLR_CLIENT_ID', label: 'Client ID', secret: false },
+      { key: 'TUMBLR_CLIENT_SECRET', label: 'Client Secret', secret: true },
+    ],
+  },
+  {
+    id: 'telegram',
+    name: 'Telegram',
+    providers: ['telegram'],
+    redirectPaths: [],
+    notes:
+      'Telegram Bot Token from @BotFather. Restart the POSTR container after changing this token so the bot client reinitializes.',
+    fields: [{ key: 'TELEGRAM_TOKEN', label: 'Bot Token', secret: true }],
+  },
+  {
+    id: 'farcaster',
+    name: 'Farcaster (Neynar)',
+    providers: ['wrapcast'],
+    redirectPaths: [],
+    notes:
+      'Neynar API & Farcaster signer credentials. Restart the POSTR container after updating NEYNAR_SECRET_KEY.',
+    fields: [
+      { key: 'NEYNAR_SECRET_KEY', label: 'Neynar API Key', secret: true },
+      { key: 'NEYNAR_CLIENT_ID', label: 'Neynar Client ID', secret: false },
+      { key: 'NEYNAR_APP_FID', label: 'App FID', secret: false },
+      { key: 'NEYNAR_APP_MNEMONIC', label: 'App Mnemonic', secret: true },
+    ],
+  },
+  {
+    id: 'vk',
+    name: 'VK',
+    providers: ['vk'],
+    redirectPaths: [{ path: '/integrations/social/vk', redirectMeTo: true }],
+    notes: 'VK ID application App ID (PKCE OAuth flow).',
+    fields: [{ key: 'VK_ID', label: 'VK App ID', secret: false }],
+  },
+  {
+    id: 'whop',
+    name: 'Whop',
+    providers: ['whop'],
+    redirectPaths: ['/integrations/social/whop'],
+    notes: 'Whop OAuth application Client ID (PKCE OAuth flow).',
+    fields: [{ key: 'WHOP_CLIENT_ID', label: 'Client ID', secret: false }],
+  },
+  {
+    id: 'mewe',
+    name: 'MeWe',
+    providers: ['mewe'],
+    redirectPaths: ['/integrations/social/mewe'],
+    notes: 'MeWe Developer App ID & API Key (host defaults to https://mewe.com).',
+    fields: [
+      { key: 'MEWE_APP_ID', label: 'App ID', secret: false },
+      { key: 'MEWE_API_KEY', label: 'API Key', secret: true },
+      {
+        key: 'MEWE_HOST',
+        label: 'MeWe Host (Optional)',
+        secret: false,
+        optional: true,
       },
     ],
   },
@@ -312,7 +538,17 @@ export class PlatformCredentialsService
     if (!def) {
       return true;
     }
-    return def.fields.every((f) => Boolean((process.env[f.key] || '').trim()));
+    const directConfigured = def.fields
+      .filter((f) => !f.optional)
+      .every((f) => Boolean((process.env[f.key] || '').trim()));
+    if (directConfigured) {
+      return true;
+    }
+    return Boolean(
+      def.fallbackEnvSets?.some((group) =>
+        group.every((k) => Boolean((process.env[k] || '').trim()))
+      )
+    );
   }
 
   getStatuses(): PlatformCredentialStatus[] {
@@ -320,6 +556,7 @@ export class PlatformCredentialsService
     const frontendUrl = (
       process.env.FRONTEND_URL || 'http://localhost:4007'
     ).replace(/\/+$/, '');
+    const isHttpLocal = !frontendUrl.includes('https');
 
     return PLATFORM_CREDENTIAL_DEFINITIONS.map((def) => {
       const fields = def.fields.map((f) => {
@@ -335,13 +572,22 @@ export class PlatformCredentialsService
           key: f.key,
           label: f.label,
           secret: f.secret,
+          optional: f.optional,
           hasValue: Boolean(effective.trim()),
           maskedPreview: this.maskValue(effective.trim(), f.secret),
           source,
         };
       });
 
-      const configured = fields.every((f) => f.hasValue);
+      const directConfigured = fields
+        .filter((f) => !f.optional)
+        .every((f) => f.hasValue);
+      const fallbackConfigured = Boolean(
+        def.fallbackEnvSets?.some((group) =>
+          group.every((k) => Boolean((process.env[k] || '').trim()))
+        )
+      );
+      const configured = directConfigured || fallbackConfigured;
       const source: 'ui' | 'env' | 'none' = fields.some(
         (f) => f.source === 'ui'
       )
@@ -350,11 +596,21 @@ export class PlatformCredentialsService
         ? 'env'
         : 'none';
 
+      const redirectUris = def.redirectPaths.map((entry) => {
+        const normalized =
+          typeof entry === 'string' ? { path: entry } : entry;
+        const prefix =
+          normalized.redirectMeTo && isHttpLocal
+            ? `https://redirectmeto.com/${frontendUrl}`
+            : frontendUrl;
+        return `${prefix}${normalized.path}`;
+      });
+
       return {
         id: def.id,
         name: def.name,
         providers: def.providers,
-        redirectUris: def.redirectPaths.map((p) => `${frontendUrl}${p}`),
+        redirectUris,
         notes: def.notes,
         configured,
         source,
