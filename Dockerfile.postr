@@ -45,6 +45,17 @@ COPY apps/frontend/src/app/(app)/(site)/settings/page.tsx /app/apps/frontend/src
 COPY apps/frontend/src/app/(app)/(site)/agents /app/apps/frontend/src/app/(app)/(site)/agents
 COPY apps/frontend/src/app/(app)/(preview)/p /app/apps/frontend/src/app/(app)/(preview)/p
 
+COPY libraries/react-shared-libraries/src/translation/i18n.config.ts /app/libraries/react-shared-libraries/src/translation/i18n.config.ts
+COPY libraries/react-shared-libraries/src/translation/locales/en /app/libraries/react-shared-libraries/src/translation/locales/en
+COPY libraries/react-shared-libraries/src/translation/locales/hi /app/libraries/react-shared-libraries/src/translation/locales/hi
+COPY libraries/react-shared-libraries/src/translation/locales/gu /app/libraries/react-shared-libraries/src/translation/locales/gu
+COPY apps/frontend/src/components/layout/language.component.tsx /app/apps/frontend/src/components/layout/language.component.tsx
+COPY apps/frontend/src/components/launches/calendar.tsx /app/apps/frontend/src/components/launches/calendar.tsx
+COPY apps/frontend/src/components/settings/metric.component.tsx /app/apps/frontend/src/components/settings/metric.component.tsx
+COPY apps/frontend/src/components/approved-apps/approved-apps.component.tsx /app/apps/frontend/src/components/approved-apps/approved-apps.component.tsx
+COPY apps/frontend/src/components/developer/developer.component.tsx /app/apps/frontend/src/components/developer/developer.component.tsx
+COPY apps/frontend/src/components/webhooks/webhooks.tsx /app/apps/frontend/src/components/webhooks/webhooks.tsx
+
 ENV IS_GENERAL=true
 ENV NEXT_PUBLIC_VERSION=v2.26.0
 ENV NODE_OPTIONS="--max-old-space-size=4096"
