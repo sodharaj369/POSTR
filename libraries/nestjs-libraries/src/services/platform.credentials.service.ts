@@ -27,6 +27,8 @@ export interface PlatformCredentialDefinition {
   name: string;
   providers: string[];
   redirectPaths: Array<string | PlatformRedirectPath>;
+  developerPortalUrl: string;
+  developerPortalLabel: string;
   notes: string;
   fields: PlatformFieldDefinition[];
   fallbackEnvSets?: string[][];
@@ -37,6 +39,8 @@ export interface PlatformCredentialStatus {
   name: string;
   providers: string[];
   redirectUris: string[];
+  developerPortalUrl: string;
+  developerPortalLabel: string;
   notes: string;
   configured: boolean;
   source: 'ui' | 'env' | 'none';
@@ -62,6 +66,8 @@ export const PLATFORM_CREDENTIAL_DEFINITIONS: PlatformCredentialDefinition[] = [
       '/integrations/social/linkedin',
       '/integrations/social/linkedin-page',
     ],
+    developerPortalUrl: 'https://www.linkedin.com/developers/apps',
+    developerPortalLabel: 'LinkedIn Developer Portal',
     notes:
       'Enable "Sign In with LinkedIn using OpenID Connect" and "Share on LinkedIn" (plus Community Management API for Company Pages).',
     fields: [
@@ -77,6 +83,8 @@ export const PLATFORM_CREDENTIAL_DEFINITIONS: PlatformCredentialDefinition[] = [
       '/integrations/social/facebook',
       '/integrations/social/instagram',
     ],
+    developerPortalUrl: 'https://developers.facebook.com/apps',
+    developerPortalLabel: 'Meta for Developers (Apps)',
     notes:
       'Meta Developer App ID & Secret used for Facebook Pages and Instagram via Facebook Business.',
     fields: [
@@ -91,6 +99,8 @@ export const PLATFORM_CREDENTIAL_DEFINITIONS: PlatformCredentialDefinition[] = [
     redirectPaths: [
       { path: '/integrations/social/instagram-standalone', redirectMeTo: true },
     ],
+    developerPortalUrl: 'https://developers.facebook.com/apps',
+    developerPortalLabel: 'Meta for Developers (Instagram API Setup)',
     notes: 'Meta Instagram API with Instagram Login app credentials.',
     fields: [
       { key: 'INSTAGRAM_APP_ID', label: 'Instagram App ID', secret: false },
@@ -108,6 +118,8 @@ export const PLATFORM_CREDENTIAL_DEFINITIONS: PlatformCredentialDefinition[] = [
     redirectPaths: [
       { path: '/integrations/social/threads', redirectMeTo: true },
     ],
+    developerPortalUrl: 'https://developers.facebook.com/apps',
+    developerPortalLabel: 'Meta for Developers (Threads API)',
     notes: 'Meta Developer App credentials with Threads API enabled.',
     fields: [
       { key: 'THREADS_APP_ID', label: 'Threads App ID', secret: false },
@@ -119,6 +131,8 @@ export const PLATFORM_CREDENTIAL_DEFINITIONS: PlatformCredentialDefinition[] = [
     name: 'X (Twitter)',
     providers: ['x'],
     redirectPaths: ['/integrations/social/x'],
+    developerPortalUrl: 'https://developer.twitter.com/en/portal',
+    developerPortalLabel: 'X Developer Portal',
     notes: 'X Developer Portal Consumer API Key & Secret (OAuth 1.0a).',
     fields: [
       { key: 'X_API_KEY', label: 'API Key', secret: false },
@@ -130,6 +144,8 @@ export const PLATFORM_CREDENTIAL_DEFINITIONS: PlatformCredentialDefinition[] = [
     name: 'YouTube',
     providers: ['youtube'],
     redirectPaths: ['/integrations/social/youtube'],
+    developerPortalUrl: 'https://console.cloud.google.com/apis/credentials',
+    developerPortalLabel: 'Google Cloud Console (Credentials)',
     notes:
       'Google Cloud OAuth 2.0 Client ID & Secret with YouTube Data API v3 enabled.',
     fields: [
@@ -146,6 +162,8 @@ export const PLATFORM_CREDENTIAL_DEFINITIONS: PlatformCredentialDefinition[] = [
     name: 'Google Business Profile (GMB)',
     providers: ['gmb'],
     redirectPaths: ['/integrations/social/gmb'],
+    developerPortalUrl: 'https://console.cloud.google.com/apis/credentials',
+    developerPortalLabel: 'Google Cloud Console (Credentials)',
     notes:
       'Optional if your YouTube Google OAuth app already includes Google Business Profile scopes; otherwise enter dedicated GMB OAuth keys.',
     fallbackEnvSets: [['YOUTUBE_CLIENT_ID', 'YOUTUBE_CLIENT_SECRET']],
@@ -167,6 +185,8 @@ export const PLATFORM_CREDENTIAL_DEFINITIONS: PlatformCredentialDefinition[] = [
     name: 'Reddit',
     providers: ['reddit'],
     redirectPaths: ['/integrations/social/reddit'],
+    developerPortalUrl: 'https://www.reddit.com/prefs/apps',
+    developerPortalLabel: 'Reddit App Preferences',
     notes: 'Reddit App Preferences (web app) Client ID & Secret.',
     fields: [
       { key: 'REDDIT_CLIENT_ID', label: 'Client ID', secret: false },
@@ -180,6 +200,8 @@ export const PLATFORM_CREDENTIAL_DEFINITIONS: PlatformCredentialDefinition[] = [
     redirectPaths: [
       { path: '/integrations/social/tiktok', redirectMeTo: true },
     ],
+    developerPortalUrl: 'https://developers.tiktok.com',
+    developerPortalLabel: 'TikTok for Developers',
     notes: 'TikTok for Developers Login Kit Client Key & Client Secret.',
     fields: [
       { key: 'TIKTOK_CLIENT_ID', label: 'Client Key', secret: false },
@@ -193,6 +215,8 @@ export const PLATFORM_CREDENTIAL_DEFINITIONS: PlatformCredentialDefinition[] = [
     redirectPaths: [
       { path: '/integrations/social/tiktok-business/', redirectMeTo: true },
     ],
+    developerPortalUrl: 'https://business-api.tiktok.com',
+    developerPortalLabel: 'TikTok Business API Portal',
     notes: 'TikTok Business API app Client ID & Secret.',
     fields: [
       { key: 'TIKTOK_BUSINESS_CLIENT_ID', label: 'Client ID', secret: false },
@@ -208,6 +232,8 @@ export const PLATFORM_CREDENTIAL_DEFINITIONS: PlatformCredentialDefinition[] = [
     name: 'Pinterest',
     providers: ['pinterest'],
     redirectPaths: ['/integrations/social/pinterest'],
+    developerPortalUrl: 'https://developers.pinterest.com',
+    developerPortalLabel: 'Pinterest Developers',
     notes: 'Pinterest Developers App ID & App Secret.',
     fields: [
       { key: 'PINTEREST_CLIENT_ID', label: 'App ID', secret: false },
@@ -219,6 +245,8 @@ export const PLATFORM_CREDENTIAL_DEFINITIONS: PlatformCredentialDefinition[] = [
     name: 'Discord',
     providers: ['discord'],
     redirectPaths: ['/integrations/social/discord'],
+    developerPortalUrl: 'https://discord.com/developers/applications',
+    developerPortalLabel: 'Discord Developer Portal',
     notes: 'Discord Developer Portal OAuth2 Client ID, Secret, and Bot Token.',
     fields: [
       { key: 'DISCORD_CLIENT_ID', label: 'Client ID', secret: false },
@@ -231,6 +259,8 @@ export const PLATFORM_CREDENTIAL_DEFINITIONS: PlatformCredentialDefinition[] = [
     name: 'Slack',
     providers: ['slack'],
     redirectPaths: [{ path: '/integrations/social/slack', redirectMeTo: true }],
+    developerPortalUrl: 'https://api.slack.com/apps',
+    developerPortalLabel: 'Slack API Apps',
     notes: 'Slack App OAuth2 Client ID & Client Secret.',
     fields: [
       { key: 'SLACK_ID', label: 'Client ID', secret: false },
@@ -242,6 +272,8 @@ export const PLATFORM_CREDENTIAL_DEFINITIONS: PlatformCredentialDefinition[] = [
     name: 'Mastodon',
     providers: ['mastodon'],
     redirectPaths: ['/integrations/social/mastodon'],
+    developerPortalUrl: 'https://mastodon.social/settings/applications',
+    developerPortalLabel: 'Mastodon Development Applications',
     notes:
       'Mastodon OAuth application Client Key & Secret (defaults to https://mastodon.social if instance URL is omitted).',
     fields: [
@@ -260,6 +292,8 @@ export const PLATFORM_CREDENTIAL_DEFINITIONS: PlatformCredentialDefinition[] = [
     name: 'Dribbble',
     providers: ['dribbble'],
     redirectPaths: ['/integrations/social/dribbble'],
+    developerPortalUrl: 'https://dribbble.com/account/applications/new',
+    developerPortalLabel: 'Dribbble Applications',
     notes: 'Dribbble Registered Application Client ID & Client Secret.',
     fields: [
       { key: 'DRIBBBLE_CLIENT_ID', label: 'Client ID', secret: false },
@@ -271,6 +305,8 @@ export const PLATFORM_CREDENTIAL_DEFINITIONS: PlatformCredentialDefinition[] = [
     name: 'Twitch',
     providers: ['twitch'],
     redirectPaths: ['/integrations/social/twitch'],
+    developerPortalUrl: 'https://dev.twitch.tv/console/apps',
+    developerPortalLabel: 'Twitch Developer Console',
     notes: 'Twitch Developer Console Client ID & Client Secret.',
     fields: [
       { key: 'TWITCH_CLIENT_ID', label: 'Client ID', secret: false },
@@ -282,6 +318,8 @@ export const PLATFORM_CREDENTIAL_DEFINITIONS: PlatformCredentialDefinition[] = [
     name: 'Kick',
     providers: ['kick'],
     redirectPaths: ['/integrations/social/kick'],
+    developerPortalUrl: 'https://dev.kick.com',
+    developerPortalLabel: 'Kick Developer Portal',
     notes: 'Kick Developer App Client ID & Secret.',
     fields: [
       { key: 'KICK_CLIENT_ID', label: 'Client ID', secret: false },
@@ -293,6 +331,8 @@ export const PLATFORM_CREDENTIAL_DEFINITIONS: PlatformCredentialDefinition[] = [
     name: 'Tumblr',
     providers: ['tumblr'],
     redirectPaths: ['/integrations/social/tumblr'],
+    developerPortalUrl: 'https://www.tumblr.com/oauth/apps',
+    developerPortalLabel: 'Tumblr OAuth Applications',
     notes: 'Tumblr OAuth2 Consumer Key & Consumer Secret.',
     fields: [
       { key: 'TUMBLR_CLIENT_ID', label: 'Client ID', secret: false },
@@ -304,6 +344,8 @@ export const PLATFORM_CREDENTIAL_DEFINITIONS: PlatformCredentialDefinition[] = [
     name: 'Telegram',
     providers: ['telegram'],
     redirectPaths: [],
+    developerPortalUrl: 'https://t.me/BotFather',
+    developerPortalLabel: 'Telegram @BotFather',
     notes:
       'Telegram Bot Token from @BotFather. Restart the POSTR container after changing this token so the bot client reinitializes.',
     fields: [{ key: 'TELEGRAM_TOKEN', label: 'Bot Token', secret: true }],
@@ -313,6 +355,8 @@ export const PLATFORM_CREDENTIAL_DEFINITIONS: PlatformCredentialDefinition[] = [
     name: 'Farcaster (Neynar)',
     providers: ['wrapcast'],
     redirectPaths: [],
+    developerPortalUrl: 'https://dev.neynar.com',
+    developerPortalLabel: 'Neynar Developer Portal',
     notes:
       'Neynar API & Farcaster signer credentials. Restart the POSTR container after updating NEYNAR_SECRET_KEY.',
     fields: [
@@ -327,6 +371,8 @@ export const PLATFORM_CREDENTIAL_DEFINITIONS: PlatformCredentialDefinition[] = [
     name: 'VK',
     providers: ['vk'],
     redirectPaths: [{ path: '/integrations/social/vk', redirectMeTo: true }],
+    developerPortalUrl: 'https://id.vk.com/about/business/go',
+    developerPortalLabel: 'VK ID Developer Dashboard',
     notes: 'VK ID application App ID (PKCE OAuth flow).',
     fields: [{ key: 'VK_ID', label: 'VK App ID', secret: false }],
   },
@@ -335,6 +381,8 @@ export const PLATFORM_CREDENTIAL_DEFINITIONS: PlatformCredentialDefinition[] = [
     name: 'Whop',
     providers: ['whop'],
     redirectPaths: ['/integrations/social/whop'],
+    developerPortalUrl: 'https://whop.com/dashboard/developer',
+    developerPortalLabel: 'Whop Developer Dashboard',
     notes: 'Whop OAuth application Client ID (PKCE OAuth flow).',
     fields: [{ key: 'WHOP_CLIENT_ID', label: 'Client ID', secret: false }],
   },
@@ -343,6 +391,8 @@ export const PLATFORM_CREDENTIAL_DEFINITIONS: PlatformCredentialDefinition[] = [
     name: 'MeWe',
     providers: ['mewe'],
     redirectPaths: ['/integrations/social/mewe'],
+    developerPortalUrl: 'https://developer.mewe.com',
+    developerPortalLabel: 'MeWe Developer Portal',
     notes: 'MeWe Developer App ID & API Key (host defaults to https://mewe.com).',
     fields: [
       { key: 'MEWE_APP_ID', label: 'App ID', secret: false },
@@ -611,6 +661,8 @@ export class PlatformCredentialsService
         name: def.name,
         providers: def.providers,
         redirectUris,
+        developerPortalUrl: def.developerPortalUrl,
+        developerPortalLabel: def.developerPortalLabel,
         notes: def.notes,
         configured,
         source,

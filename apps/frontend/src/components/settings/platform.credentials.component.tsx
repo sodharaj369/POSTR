@@ -21,6 +21,8 @@ interface PlatformStatus {
   name: string;
   providers: string[];
   redirectUris: string[];
+  developerPortalUrl?: string;
+  developerPortalLabel?: string;
   notes: string;
   configured: boolean;
   source: 'ui' | 'env' | 'none';
@@ -220,6 +222,44 @@ export const PlatformCredentialsComponent = () => {
                     : 'Not Configured'}
                 </span>
               </div>
+
+              {platform.developerPortalUrl && (
+                <div className="flex flex-col gap-[6px]">
+                  <div className="text-[12px] font-[500] text-textItemBlur">
+                    Where to create / get API keys ({platform.developerPortalLabel || 'Developer Portal'}):
+                  </div>
+                  <div className="flex items-center justify-between gap-[8px] rounded-[8px] border border-newTableBorder bg-newBgColorInner px-[12px] py-[8px] text-[12px]">
+                    <a
+                      href={platform.developerPortalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="truncate text-btnPrimary hover:underline"
+                    >
+                      {platform.developerPortalUrl}
+                    </a>
+                    <div className="flex items-center gap-[6px] shrink-0">
+                      <a
+                        href={platform.developerPortalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-[10px] py-[4px] rounded-[6px] bg-btnPrimary text-white hover:opacity-90 text-[12px]"
+                      >
+                        Open Portal
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          copy(platform.developerPortalUrl!);
+                          toaster.show('Developer URL copied', 'success');
+                        }}
+                        className="px-[10px] py-[4px] rounded-[6px] bg-btnSimple text-btnText hover:opacity-90 text-[12px]"
+                      >
+                        Copy
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {platform.redirectUris.length > 0 && (
                 <div className="flex flex-col gap-[6px]">
