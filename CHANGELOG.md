@@ -4,6 +4,16 @@ All notable POSTR customisations, fixes, and upstream Postiz integrations for Bl
 
 ---
 
+## [POSTR-005] - 2026-11-27
+- **Description:** Expand **Platform API Keys** and **Add Channel** `Setup Needed` / OAuth route guards from 6 platforms to all 23 server-credential groups (covering all 25 OAuth/bot integrations including Reddit, Google Business Profile, TikTok, TikTok Business, Pinterest, Dribbble, Discord, Slack, Kick, Twitch, Mastodon, Farcaster, Telegram, VK, Whop, and MeWe) plus search/status filtering in Settings.
+- **Category:** POSTR bug fix
+- **Files modified:**
+  - `libraries/nestjs-libraries/src/services/platform.credentials.service.ts`
+  - `apps/frontend/src/components/settings/platform.credentials.component.tsx`
+- **Reason for change:** Reddit and other OAuth/bot integrations omitted from the initial 6-platform list did not display `Setup Needed` in **Add Channel**, allowing users to click Reddit and hit `reddit.com` with an empty `client_id=` error (`invalid client id`), and could not be configured via the Admin UI.
+- **Testing performed:** Rebuilt `postr-app:local` (`docker compose up -d --build postiz`); verified `/api/integrations` marks all 25 server-key providers `configured: false` (and all 10 user-token/extension providers `configured: true`), confirmed `/api/integrations/social/reddit` blocks with error JSON when unconfigured, verified `PUT`/`DELETE` Reddit credentials and live `reddit.com/api/v1/authorize?client_id=test_reddit_client_123` generation, and confirmed headless Chrome UI screenshots (`phase6-reddit-guard.png` showing 25 `Setup Needed` badges and `phase6-settings-reddit.png` showing filtered Reddit config card).
+- **Commit hash:** `c1395d64` (`c1395d64737a0d22635a98aaa826be82533ceafa`)
+
 ## [POSTR-004] - 2026-11-27
 - **Description:** Add Admin-only **Platform API Keys** settings UI (`Settings -> Platform API Keys`), AES-256-GCM encrypted credential storage in `/config/platform-credentials.enc.json` with Redis pub/sub sync to `backend` and `orchestrator`, backend OAuth route guard middleware, and **Add Channel** `Setup Needed` indicator/guard.
 - **Category:** POSTR feature
