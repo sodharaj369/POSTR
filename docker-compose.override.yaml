@@ -1,0 +1,8 @@
+services:
+  postiz:
+    image: postr-app:local
+    build:
+      context: .
+      dockerfile: Dockerfile.postr
+    environment:
+      JWT_SECRET: ${JWT_SECRET}
