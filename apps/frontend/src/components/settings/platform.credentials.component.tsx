@@ -6,6 +6,7 @@ import copy from 'copy-to-clipboard';
 import { useFetch } from '@gitroom/helpers/utils/custom.fetch';
 import { useToaster } from '@gitroom/react/toaster/toaster';
 import { Button } from '@gitroom/react/form/button';
+import { useT } from '@gitroom/react/translation/get.transation.service.client';
 
 interface PlatformFieldStatus {
   key: string;
@@ -30,6 +31,7 @@ interface PlatformStatus {
 }
 
 export const PlatformCredentialsComponent = () => {
+  const t = useT();
   const fetch = useFetch();
   const toaster = useToaster();
   const [drafts, setDrafts] = useState<Record<string, Record<string, string>>>(
@@ -70,7 +72,10 @@ export const PlatformCredentialsComponent = () => {
       Object.entries(values).filter(([, v]) => v.trim().length > 0)
     );
     if (!Object.keys(nonEmpty).length) {
-      toaster.show('Enter at least one credential value to save', 'warning');
+      toaster.show(
+        t('enter_at_least_one_credential', 'Enter at least one credential value to save'),
+        'warning'
+      );
       return;
     }
     setSavingId(platform.id);
@@ -83,7 +88,10 @@ export const PlatformCredentialsComponent = () => {
         }),
       });
       if (!res.ok) {
-        toaster.show('Could not save platform credentials', 'warning');
+        toaster.show(
+          t('could_not_save_platform_credentials', 'Could not save platform credentials'),
+          'warning'
+        );
         return;
       }
       const updated = await res.json();
@@ -93,7 +101,12 @@ export const PlatformCredentialsComponent = () => {
         delete next[platform.id];
         return next;
       });
-      toaster.show(`${platform.name} credentials saved`, 'success');
+      toaster.show(
+        t('platform_credentials_saved', '{{name}} credentials saved', {
+          name: platform.name,
+        }),
+        'success'
+      );
     } finally {
       setSavingId(null);
     }
@@ -106,7 +119,10 @@ export const PlatformCredentialsComponent = () => {
         method: 'DELETE',
       });
       if (!res.ok) {
-        toaster.show('Could not clear saved credentials', 'warning');
+        toaster.show(
+          t('could_not_clear_credentials', 'Could not clear saved credentials'),
+          'warning'
+        );
         return;
       }
       const updated = await res.json();
@@ -116,7 +132,12 @@ export const PlatformCredentialsComponent = () => {
         delete next[platform.id];
         return next;
       });
-      toaster.show(`Cleared UI overrides for ${platform.name}`, 'success');
+      toaster.show(
+        t('cleared_ui_overrides', 'Cleared UI overrides for {{name}}', {
+          name: platform.name,
+        }),
+        'success'
+      );
     } finally {
       setSavingId(null);
     }
@@ -125,7 +146,7 @@ export const PlatformCredentialsComponent = () => {
   if (isLoading) {
     return (
       <div className="text-[14px] text-textItemBlur py-[20px]">
-        Loading platform API settings...
+        {t('loading_platform_api_settings', 'Loading platform API settings...')}
       </div>
     );
   }
@@ -153,12 +174,14 @@ export const PlatformCredentialsComponent = () => {
   return (
     <div className="flex flex-col gap-[20px]">
       <div className="flex flex-col gap-[6px]">
-        <h3 className="text-[20px] font-[600]">Platform API Keys (Admin)</h3>
+        <h3 className="text-[20px] font-[600]">
+          {t('platform_api_keys_admin', 'Platform API Keys (Admin)')}
+        </h3>
         <p className="text-[14px] text-textItemBlur">
-          Configure Blazesndo&apos;s OAuth app credentials once per social
-          network. Once saved, team members can connect brand accounts with
-          1-click direct login via Add Channel. Credentials are encrypted at
-          rest and never shown back in plaintext.
+          {t(
+            'platform_api_keys_description',
+            "Configure POSTR's OAuth app credentials once per social network. Once saved, team members can connect brand accounts with 1-click direct login via Add Channel. Credentials are encrypted at rest and never shown back in plaintext."
+          )}
         </p>
       </div>
 
@@ -167,7 +190,10 @@ export const PlatformCredentialsComponent = () => {
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search platform (e.g. Reddit, LinkedIn, TikTok)..."
+          placeholder={t(
+            'search_platform_placeholder',
+            'Search platform (e.g. Reddit, LinkedIn, TikTok)...'
+          )}
           className="flex-1 min-w-[220px] h-[40px] px-[12px] rounded-[8px] border border-newTableBorder bg-newBgColorInner text-[13px] text-textColor outline-none focus:border-btnPrimary"
         />
         <div className="flex items-center gap-[6px]">
@@ -183,10 +209,14 @@ export const PlatformCredentialsComponent = () => {
               }
             >
               {filterKey === 'all'
-                ? `All (${allPlatforms.length})`
+                ? `${t('filter_all', 'All')} (${allPlatforms.length})`
                 : filterKey === 'configured'
-                ? `Configured (${allPlatforms.filter((p) => p.configured).length})`
-                : `Not Configured (${allPlatforms.filter((p) => !p.configured).length})`}
+                ? `${t('filter_configured', 'Configured')} (${
+                    allPlatforms.filter((p) => p.configured).length
+                  })`
+                : `${t('filter_not_configured', 'Not Configured')} (${
+                    allPlatforms.filter((p) => !p.configured).length
+                  })`}
             </button>
           ))}
         </div>
@@ -217,16 +247,24 @@ export const PlatformCredentialsComponent = () => {
                 >
                   {platform.configured
                     ? platform.source === 'ui'
-                      ? 'Configured (Admin UI)'
-                      : 'Configured (.env)'
-                    : 'Not Configured'}
+                      ? t('configured_admin_ui', 'Configured (Admin UI)')
+                      : t('configured_env', 'Configured (.env)')
+                    : t('not_configured', 'Not Configured')}
                 </span>
               </div>
 
               {platform.developerPortalUrl && (
                 <div className="flex flex-col gap-[6px]">
                   <div className="text-[12px] font-[500] text-textItemBlur">
-                    Where to create / get API keys ({platform.developerPortalLabel || 'Developer Portal'}):
+                    {t(
+                      'where_to_get_api_keys',
+                      'Where to create / get API keys ({{portal}}):',
+                      {
+                        portal:
+                          platform.developerPortalLabel ||
+                          t('developer_portal', 'Developer Portal'),
+                      }
+                    )}
                   </div>
                   <div className="flex items-center justify-between gap-[8px] rounded-[8px] border border-newTableBorder bg-newBgColorInner px-[12px] py-[8px] text-[12px]">
                     <a
@@ -244,17 +282,20 @@ export const PlatformCredentialsComponent = () => {
                         rel="noopener noreferrer"
                         className="px-[10px] py-[4px] rounded-[6px] bg-btnPrimary text-white hover:opacity-90 text-[12px]"
                       >
-                        Open Portal
+                        {t('open_portal', 'Open Portal')}
                       </a>
                       <button
                         type="button"
                         onClick={() => {
                           copy(platform.developerPortalUrl!);
-                          toaster.show('Developer URL copied', 'success');
+                          toaster.show(
+                            t('developer_url_copied', 'Developer URL copied'),
+                            'success'
+                          );
                         }}
                         className="px-[10px] py-[4px] rounded-[6px] bg-btnSimple text-btnText hover:opacity-90 text-[12px]"
                       >
-                        Copy
+                        {t('copy', 'Copy')}
                       </button>
                     </div>
                   </div>
@@ -264,7 +305,10 @@ export const PlatformCredentialsComponent = () => {
               {platform.redirectUris.length > 0 && (
                 <div className="flex flex-col gap-[6px]">
                   <div className="text-[12px] font-[500] text-textItemBlur">
-                    Authorized OAuth Redirect URI(s) to add in developer portal:
+                    {t(
+                      'authorized_oauth_redirect_uris',
+                      'Authorized OAuth Redirect URI(s) to add in developer portal:'
+                    )}
                   </div>
                   <div className="flex flex-col gap-[6px]">
                     {platform.redirectUris.map((uri) => (
@@ -277,11 +321,14 @@ export const PlatformCredentialsComponent = () => {
                           type="button"
                           onClick={() => {
                             copy(uri);
-                            toaster.show('Redirect URI copied', 'success');
+                            toaster.show(
+                              t('redirect_uri_copied', 'Redirect URI copied'),
+                              'success'
+                            );
                           }}
                           className="shrink-0 px-[10px] py-[4px] rounded-[6px] bg-btnSimple text-btnText hover:opacity-90 text-[12px]"
                         >
-                          Copy
+                          {t('copy', 'Copy')}
                         </button>
                       </div>
                     ))}
@@ -296,7 +343,9 @@ export const PlatformCredentialsComponent = () => {
                       <span>{field.label}</span>
                       {field.hasValue && (
                         <span className="text-[11px] text-textItemBlur">
-                          Saved: {field.maskedPreview}
+                          {t('saved_preview', 'Saved: {{preview}}', {
+                            preview: field.maskedPreview,
+                          })}
                         </span>
                       )}
                     </label>
@@ -309,8 +358,12 @@ export const PlatformCredentialsComponent = () => {
                       }
                       placeholder={
                         field.hasValue
-                          ? `Leave blank to keep ${field.maskedPreview}`
-                          : `Enter ${field.key}`
+                          ? t('leave_blank_to_keep', 'Leave blank to keep {{preview}}', {
+                              preview: field.maskedPreview,
+                            })
+                          : t('enter_field_key', 'Enter {{key}}', {
+                              key: field.key,
+                            })
                       }
                       className="h-[42px] px-[12px] rounded-[8px] border border-newTableBorder bg-newBgColorInner text-[13px] text-textColor outline-none focus:border-btnPrimary"
                     />
@@ -324,7 +377,9 @@ export const PlatformCredentialsComponent = () => {
                   loading={isBusy}
                   onClick={() => handleSave(platform)}
                 >
-                  Save {platform.name.split(' ')[0]} Keys
+                  {t('save_platform_keys', 'Save {{platform}} Keys', {
+                    platform: platform.name.split(' ')[0],
+                  })}
                 </Button>
                 {platform.source === 'ui' && (
                   <button
@@ -333,7 +388,7 @@ export const PlatformCredentialsComponent = () => {
                     onClick={() => handleClear(platform)}
                     className="px-[14px] h-[40px] rounded-[8px] border border-newTableBorder bg-btnSimple text-btnText text-[13px] hover:opacity-90 disabled:opacity-50"
                   >
-                    Clear UI Override
+                    {t('clear_ui_override', 'Clear UI Override')}
                   </button>
                 )}
               </div>
