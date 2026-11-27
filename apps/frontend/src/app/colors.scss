@@ -1,30 +1,30 @@
 :root {
   .dark {
-    --new-back-drop: #000;
-    --new-settings: #242323;
-    --new-border: #252525;
-    --new-bgColor: #0e0e0e;
-    --new-bgColorInner: #1a1919;
-    --new-sep: #454444;
-    --new-bgLineColor: #212121;
-    --new-textItemFocused: #1a1919;
-    --new-textItemBlur: #999999;
+    --new-back-drop: #040b16;
+    --new-settings: #132542;
+    --new-border: #1b3152;
+    --new-bgColor: #071222;
+    --new-bgColorInner: #0d1d35;
+    --new-sep: #243d63;
+    --new-bgLineColor: #142744;
+    --new-textItemFocused: #0d1d35;
+    --new-textItemBlur: #94a3b8;
     --new-boxFocused: #fff;
     --new-textColor: 255 255 255;
-    --new-blockSeparator: #272626;
-    --new-btn-simple: #313030;
+    --new-blockSeparator: #1e3558;
+    --new-btn-simple: #162b4b;
     --new-btn-text: #ffffff;
-    --new-btn-primary: #612bd3;
-    --new-ai-btn: #d82d7e;
-    --new-box-hover: #201f1f;
-    --new-table-border: #2b2b2b;
-    --new-table-header: #1e1d1d;
-    --new-table-text: #9c9c9c;
-    --new-table-text-focused: #fc69ff;
-    --new-small-strips: #191818;
-    --new-big-strips: #161515;
-    --new-col-color: #2c2b2b;
-    --new-menu-dots: #696868;
+    --new-btn-primary: #ff6b00;
+    --new-ai-btn: #ff8533;
+    --new-box-hover: #132847;
+    --new-table-border: #1e3558;
+    --new-table-header: #10223d;
+    --new-table-text: #94a3b8;
+    --new-table-text-focused: #ff8533;
+    --new-small-strips: #0f203a;
+    --new-big-strips: #0b192e;
+    --new-col-color: #162b4b;
+    --new-menu-dots: #64748b;
     --new-menu-hover: #fff;
     --menu-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.5);
     --popup-color: rgba(65, 64, 66, 0.3);
@@ -44,27 +44,27 @@
     --youtube-svg-border: #A0A0A0;
   }
   .light {
-    --new-back-drop: #2d1b57;
+    --new-back-drop: #0b1f3a;
     --new-settings: #eceef1;
     --new-sep: #d5d9dd;
     --new-border: #eaecee;
-    --new-bgColor: #f0f2f4;
+    --new-bgColor: #f0f3f8;
     --new-bgColorInner: #ffffff;
-    --new-bgLineColor: #e7e9eb;
-    --new-textItemFocused: #3900b2;
-    --new-textItemBlur: #777b7f;
-    --new-boxFocused: #ebe8ff;
-    --new-textColor: 14 14 14;
-    --new-blockSeparator: #f2f2f4;
-    --new-btn-simple: #eceef1;
-    --new-btn-text: #0e0e0e;
-    --new-btn-primary: #612bd3;
-    --new-ai-btn: #d82d7e;
-    --new-box-hover: #f4f6f8;
-    --new-table-border: #e7e9eb;
-    --new-table-header: #f5f7f9;
-    --new-table-text: #777b7f;
-    --new-table-text-focused: #fc69ff;
+    --new-bgLineColor: #e2e8f0;
+    --new-textItemFocused: #0b1f3a;
+    --new-textItemBlur: #64748b;
+    --new-boxFocused: #fff1e6;
+    --new-textColor: 11 31 58;
+    --new-blockSeparator: #e2e8f0;
+    --new-btn-simple: #e8edf4;
+    --new-btn-text: #0b1f3a;
+    --new-btn-primary: #ff6b00;
+    --new-ai-btn: #ff8533;
+    --new-box-hover: #f4f6fa;
+    --new-table-border: #e2e8f0;
+    --new-table-header: #f5f7fb;
+    --new-table-text: #64748b;
+    --new-table-text-focused: #ff6b00;
     --new-small-strips: #191818;
     --new-big-strips: #f5f7f9;
     --new-col-color: #eff1f3;
@@ -98,14 +98,14 @@
 
 :root {
   .dark {
-    --color-primary: #0e0e0e;
-    --color-secondary: #090b13;
+    --color-primary: #071222;
+    --color-secondary: #0b192e;
     --color-text: #ffffff;
-    --color-third: #080b13;
-    --color-forth: #612ad5;
+    --color-third: #091628;
+    --color-forth: #ff6b00;
     --color-fifth: var(--new-bgLineColor);
     --color-sixth: var(--new-table-header);
-    --color-seventh: #7236f1;
+    --color-seventh: #ff8533;
     --color-gray: #8c8c8c;
     --color-input: var(--new-table-header);
     --color-input-text: #64748b;
@@ -168,14 +168,14 @@
     --color-modalCustom: #000000;
   }
   .light {
-    --color-primary: #f0f2f4;
+    --color-primary: #f0f3f8;
     --color-secondary: #fff;
-    --color-text: #000;
+    --color-text: #0b1f3a;
     --color-third: white;
-    --color-forth: #612ad5;
+    --color-forth: #ff6b00;
     --color-fifth: var(--new-bgLineColor);
     --color-sixth: var(--new-table-header);
-    --color-seventh: #7236f1;
+    --color-seventh: #ff8533;
     --color-gray: #8c8c8c;
     --color-input: var(--new-table-header);
     --color-input-text: #64748b;
