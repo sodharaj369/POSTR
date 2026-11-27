@@ -4,6 +4,22 @@ All notable POSTR customisations, fixes, and upstream Postiz integrations for Bl
 
 ---
 
+## [POSTR-006] - 2026-11-27
+- **Description:** Hide/remove all **Agent** and Copilot assistant UI surfaces: hide the `Agent` sidebar item, hide the `Agents / Dev` Settings tab, redirect `/agents` and `/agents/[id]` to `/launches`, hide `CopilotPopup` in Create Post modal, and skip `Connect Agents` in Onboarding.
+- **Category:** POSTR feature
+- **Files modified:**
+  - `apps/frontend/src/components/layout/top.menu.tsx`
+  - `apps/frontend/src/components/layout/settings.component.tsx`
+  - `apps/frontend/src/app/(app)/(site)/agents/layout.tsx`
+  - `apps/frontend/src/app/(app)/(site)/agents/page.tsx`
+  - `apps/frontend/src/app/(app)/(site)/agents/[id]/page.tsx`
+  - `apps/frontend/src/components/new-launch/manage.modal.tsx`
+  - `apps/frontend/src/components/onboarding/onboarding.modal.tsx`
+  - `Dockerfile.postr`
+- **Reason for change:** User requested removing/hiding Agent menus and assistant panels while preserving upstream files cleanly for future Postiz updates.
+- **Testing performed:** Rebuilt `postr-app:local` (`docker compose up -d --build postiz`); verified in headless Chrome (`task-820`) that the sidebar contains only `Calendar`, `Analytics`, `Media`, and `Settings` (`hasAgentLink: false`, `hasAgentText: false`), `/agents` and `/agents/new` both redirect to `/launches`, and Settings omits `Agents / Dev` (`hasAgentsTab: false`), with screenshots `phase7-no-agent-calendar.png` and `phase7-no-agent-settings.png`.
+- **Commit hash:** `84edab89` (`84edab8971bcdd2215f9f304a4b03a4fd105e1f3`)
+
 ## [POSTR-005] - 2026-11-27
 - **Description:** Expand **Platform API Keys** and **Add Channel** `Setup Needed` / OAuth route guards from 6 platforms to all 23 server-credential groups (covering all 25 OAuth/bot integrations including Reddit, Google Business Profile, TikTok, TikTok Business, Pinterest, Dribbble, Discord, Slack, Kick, Twitch, Mastodon, Farcaster, Telegram, VK, Whop, and MeWe) plus search/status filtering in Settings.
 - **Category:** POSTR bug fix
