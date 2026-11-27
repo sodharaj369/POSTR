@@ -1,0 +1,50 @@
+FROM ghcr.io/gitroomhq/postiz-app:v2.26.0
+
+WORKDIR /app
+
+COPY apps/frontend/public/postr-logo.png /app/apps/frontend/public/postr-logo.png
+COPY apps/frontend/public/postr-icon.png /app/apps/frontend/public/postr-icon.png
+COPY apps/frontend/public/favicon.png /app/apps/frontend/public/favicon.png
+COPY apps/frontend/public/favicon.ico /app/apps/frontend/public/favicon.ico
+
+COPY apps/frontend/src/app/colors.scss /app/apps/frontend/src/app/colors.scss
+COPY apps/frontend/src/app/global.scss /app/apps/frontend/src/app/global.scss
+COPY apps/frontend/src/components/new-layout/logo.tsx /app/apps/frontend/src/components/new-layout/logo.tsx
+COPY apps/frontend/src/components/ui/logo-text.component.tsx /app/apps/frontend/src/components/ui/logo-text.component.tsx
+COPY apps/frontend/src/components/layout/logout.component.tsx /app/apps/frontend/src/components/layout/logout.component.tsx
+COPY apps/frontend/src/proxy.ts /app/apps/frontend/src/proxy.ts
+COPY apps/frontend/src/components/auth/register.tsx /app/apps/frontend/src/components/auth/register.tsx
+COPY apps/frontend/src/components/auth/testimonial.tsx /app/apps/frontend/src/components/auth/testimonial.tsx
+COPY libraries/react-shared-libraries/src/helpers/testomonials.tsx /app/libraries/react-shared-libraries/src/helpers/testomonials.tsx
+
+COPY apps/frontend/src/app/(app)/legal /app/apps/frontend/src/app/(app)/legal
+COPY apps/frontend/src/app/(app)/auth/layout.tsx /app/apps/frontend/src/app/(app)/auth/layout.tsx
+
+COPY apps/frontend/src/app/(app)/auth/page.tsx /app/apps/frontend/src/app/(app)/auth/page.tsx
+COPY apps/frontend/src/app/(app)/auth/login/page.tsx /app/apps/frontend/src/app/(app)/auth/login/page.tsx
+COPY apps/frontend/src/app/(app)/auth/forgot /app/apps/frontend/src/app/(app)/auth/forgot
+COPY apps/frontend/src/app/(app)/auth/activate /app/apps/frontend/src/app/(app)/auth/activate
+
+COPY libraries/nestjs-libraries/src/services/platform.credentials.service.ts /app/libraries/nestjs-libraries/src/services/platform.credentials.service.ts
+COPY libraries/nestjs-libraries/src/integrations/integration.manager.ts /app/libraries/nestjs-libraries/src/integrations/integration.manager.ts
+COPY apps/backend/src/api/api.module.ts /app/apps/backend/src/api/api.module.ts
+COPY apps/backend/src/api/routes/settings.controller.ts /app/apps/backend/src/api/routes/settings.controller.ts
+COPY apps/orchestrator/src/app.module.ts /app/apps/orchestrator/src/app.module.ts
+
+COPY apps/frontend/src/components/settings/platform.credentials.component.tsx /app/apps/frontend/src/components/settings/platform.credentials.component.tsx
+COPY apps/frontend/src/components/layout/settings.component.tsx /app/apps/frontend/src/components/layout/settings.component.tsx
+COPY apps/frontend/src/components/launches/add.provider.component.tsx /app/apps/frontend/src/components/launches/add.provider.component.tsx
+
+COPY apps/frontend/src/app/(app)/(site)/launches/page.tsx /app/apps/frontend/src/app/(app)/(site)/launches/page.tsx
+COPY apps/frontend/src/app/(app)/(site)/analytics/page.tsx /app/apps/frontend/src/app/(app)/(site)/analytics/page.tsx
+COPY apps/frontend/src/app/(app)/(site)/media/page.tsx /app/apps/frontend/src/app/(app)/(site)/media/page.tsx
+COPY apps/frontend/src/app/(app)/(site)/settings/page.tsx /app/apps/frontend/src/app/(app)/(site)/settings/page.tsx
+COPY apps/frontend/src/app/(app)/(site)/agents /app/apps/frontend/src/app/(app)/(site)/agents
+COPY apps/frontend/src/app/(app)/(preview)/p /app/apps/frontend/src/app/(app)/(preview)/p
+
+ENV IS_GENERAL=true
+ENV NEXT_PUBLIC_VERSION=v2.26.0
+ENV NODE_OPTIONS="--max-old-space-size=4096"
+RUN rm -rf apps/backend/dist && pnpm --filter ./apps/backend run build
+RUN rm -rf apps/orchestrator/dist && pnpm --filter ./apps/orchestrator run build
+RUN pnpm --filter ./apps/frontend run build
