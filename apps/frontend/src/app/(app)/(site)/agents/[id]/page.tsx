@@ -1,12 +1,11 @@
 import { Metadata } from 'next';
-import { Agent } from '@gitroom/frontend/components/agents/agent';
-import { AgentChat } from '@gitroom/frontend/components/agents/agent.chat';
+import { redirect } from 'next/navigation';
+
 export const metadata: Metadata = {
-  title: 'POSTR - Agent',
+  title: 'POSTR - Calendar',
   description: '',
 };
+
 export default async function Page() {
-  return (
-    <AgentChat />
-  );
+  return redirect('/launches');
 }

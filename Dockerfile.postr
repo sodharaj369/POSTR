@@ -33,6 +33,9 @@ COPY apps/orchestrator/src/app.module.ts /app/apps/orchestrator/src/app.module.t
 
 COPY apps/frontend/src/components/settings/platform.credentials.component.tsx /app/apps/frontend/src/components/settings/platform.credentials.component.tsx
 COPY apps/frontend/src/components/layout/settings.component.tsx /app/apps/frontend/src/components/layout/settings.component.tsx
+COPY apps/frontend/src/components/layout/top.menu.tsx /app/apps/frontend/src/components/layout/top.menu.tsx
+COPY apps/frontend/src/components/new-launch/manage.modal.tsx /app/apps/frontend/src/components/new-launch/manage.modal.tsx
+COPY apps/frontend/src/components/onboarding/onboarding.modal.tsx /app/apps/frontend/src/components/onboarding/onboarding.modal.tsx
 COPY apps/frontend/src/components/launches/add.provider.component.tsx /app/apps/frontend/src/components/launches/add.provider.component.tsx
 
 COPY apps/frontend/src/app/(app)/(site)/launches/page.tsx /app/apps/frontend/src/app/(app)/(site)/launches/page.tsx

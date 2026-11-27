@@ -88,8 +88,8 @@ export const SettingsPopup: FC<{
   const list = useMemo(() => {
     const arr = [];
     arr.push({ tab: 'global_settings', label: t('global_settings', 'Global Settings') });
-    // Populate tabs based on user permissions
-    if (user?.tier?.public_api && isGeneral && showLogout) {
+    // Agent / MCP settings hidden in POSTR
+    if (false && user?.tier?.public_api && isGeneral && showLogout) {
       arr.push({ tab: 'agents', label: t('agents_dev', 'Agents / Dev') });
     }
     if (user?.tier?.team_members && isGeneral && user?.role !== 'USER') {
@@ -234,7 +234,8 @@ export const SettingsPopup: FC<{
                 </div>
               )}
 
-              {tab === 'agents' &&
+              {false &&
+                tab === 'agents' &&
                 !!user?.tier?.public_api &&
                 isGeneral &&
                 showLogout && (

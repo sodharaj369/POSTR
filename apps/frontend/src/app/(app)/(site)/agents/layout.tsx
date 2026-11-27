@@ -1,13 +1,11 @@
 import { Metadata } from 'next';
-import { Agent } from '@gitroom/frontend/components/agents/agent';
+import { redirect } from 'next/navigation';
+
 export const metadata: Metadata = {
-  title: 'POSTR - Agent',
-  description: 'agents',
+  title: 'POSTR - Calendar',
+  description: 'Calendar',
 };
-export default async function Layout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return <Agent>{children}</Agent>;
+
+export default async function Layout() {
+  return redirect('/launches');
 }
