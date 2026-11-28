@@ -180,7 +180,7 @@ export const PlatformCredentialsComponent = () => {
         <p className="text-[14px] text-textItemBlur">
           {t(
             'platform_api_keys_description',
-            "Configure POSTR's OAuth app credentials once per social network. Once saved, team members can connect brand accounts with 1-click direct login via Add Channel. Credentials are encrypted at rest and never shown back in plaintext."
+            "Configure Postiz's OAuth app credentials once per social network. Once saved, team members can connect brand accounts with 1-click direct login via Add Channel. Credentials are encrypted at rest and never shown back in plaintext."
           )}
         </p>
       </div>
